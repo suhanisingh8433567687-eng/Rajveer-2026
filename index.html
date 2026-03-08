@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My GitHub AI Bot</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --text-color: #333;
+            --accent-color: #007bff;
+        }
+        body {
+            font-family: -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            width: 350px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        #chat-box {
+            height: 250px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1rem;
+            text-align: left;
+            padding: 5px;
+        }
+        .msg { margin: 8px 0; font-size: 0.9rem; }
+        .user { color: var(--accent-color); font-weight: bold; }
+        .ai { color: #28a745; font-weight: bold; }
+        input {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Simple AI Bot</h2>
+    <div id="chat-box">
+        <div class="msg ai">AI: Hello! Ask me something.</div>
+    </div>
+    <input type="text" id="userInput" placeholder="Type hi, help, or time...">
+    <button id="sendBtn">Send Message</button>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function addMessage(sender, text, type) {
+        const div = document.createElement('div');
+        div.className = `msg ${type}`;
+        div.textContent = `${sender}: ${text}`;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getAIResponse(input) {
+        const text = input.toLowerCase();
+        // Rule-based AI Logic
+        if (text.includes("hi") || text.includes("hello")) return "Greetings! How can I help you today?";
+        if (text.includes("time")) return "The current time is " + new Date().toLocaleTimeString();
+        if (text.includes("help")) return "I can tell you the time or just chat with you!";
+        if (text.includes("who are you")) return "I am a simple AI living in your browser.";
+        return "I'm not sure about that, but I'm learning!";
+    }
+
+    sendBtn.addEventListener('click', () => {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        addMessage("You", text, "user");
+        userInput.value = "";
+
+        // Simulate thinking delay
+        addMessage("AI", "...", "ai");
+        setTimeout(() => {
+            chatBox.lastChild.remove(); // Remove "..."
+            const response = getAIResponse(text);
+            addMessage("AI", response, "ai");
+        }, 800);
+    });
+
+    // Allow "Enter" key to send
+    userInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") sendBtn.click();
+    });
+</script>
+</body>
+</html>
